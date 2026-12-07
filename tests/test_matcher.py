@@ -69,3 +69,15 @@ def test_secondary_track_penalty(matcher):
         matcher.hard_filter(j)
         matcher.score(j, 0.5)
     assert a.score - b.score == pytest.approx(5)
+
+
+def test_title_only_jobs_cannot_reach_excellent(matcher):
+    j = J(title="Power BI Developer", description="")        # e.g. from an alert email
+    matcher.hard_filter(j)
+    matcher.score(j, None)
+    assert j.category == "Good"
+
+
+@pytest.mark.parametrize("title", ["Credit Analyst", "Remediation KYC Analyst", "Performance Analyst"])
+def test_non_data_analyst_titles_are_skipped(matcher, title):
+    assert not matcher.title_ok(title)

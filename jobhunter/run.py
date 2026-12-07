@@ -47,9 +47,13 @@ def collect(settings: Settings, matcher: Matcher, only: list[str] | None = None,
             stats[name] = {"status": "failed", "count": 0, "note": f"{type(e).__name__}: {str(e)[:150]}"}
             log.error("Source %s failed: %s", name, e)
             continue
+        nf = getattr(src, "not_found", [])
+        other = [e for e in src.errors if "board not found" not in e]
         status = "ok" if not src.errors else ("partial" if got else "failed")
-        stats[name] = {"status": status, "count": len(got),
-                       "note": "; ".join(src.errors[:5]) + (f" (+{len(src.errors) - 5} more)" if len(src.errors) > 5 else "")}
+        note = "; ".join(other[:4]) + (f" (+{len(other) - 4} more)" if len(other) > 4 else "")
+        if nf:
+            note = (note + " | " if note else "") + f"{len(nf)} boards not found: {', '.join(nf)}"
+        stats[name] = {"status": status, "count": len(got), "note": note}
         log.info("%-16s %5d jobs  %s", name, len(got), status)
         jobs.extend(got)
     return jobs, stats

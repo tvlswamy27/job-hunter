@@ -5,7 +5,11 @@ sources:
   lever:           {enabled: true}
   ashby:           {enabled: true}
   smartrecruiters: {enabled: true}
-  workday:         {enabled: true, max_pages_per_keyword: 5, fetch_details: true}
+  workday:
+    enabled: true
+    max_pages_per_keyword: 5
+    fetch_details: true
+    search_keywords: [analyst, analytics, power bi, data scientist]   # few broad searches per company
   keka:            {enabled: true}
   adzuna:          {enabled: true, pages_per_keyword: 2, max_days_old: 14}   # needs ADZUNA_APP_ID / ADZUNA_APP_KEY
   jooble:          {enabled: true, pages_per_keyword: 1}                     # needs JOOBLE_KEY

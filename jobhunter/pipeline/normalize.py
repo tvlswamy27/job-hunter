@@ -192,6 +192,7 @@ _COMPANY_NOISE = re.compile(r"\b(pvt|private|ltd|limited|inc|llp|llc|corp|corpor
 def make_key(job: Job) -> str:
     title = _WS.sub(" ", _TITLE_NOISE.sub(" ", job.title.lower())).strip()
     company = _WS.sub(" ", _COMPANY_NOISE.sub(" ", job.company.lower())).strip()
+    company = " ".join(t for t in company.split() if len(t) > 1)     # "p. l." leftovers
     raw = f"{company}|{title}|{job.city.lower()}"
     return hashlib.sha1(raw.encode()).hexdigest()
 

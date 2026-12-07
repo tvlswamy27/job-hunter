@@ -29,7 +29,7 @@ class FakeResponse:
     def raise_for_status(self):
         if self.status_code >= 400:
             import requests
-            raise requests.HTTPError(f"{self.status_code} for {self.url}")
+            raise requests.HTTPError(f"{self.status_code} for {self.url}", response=self)
 
 
 class FakeSession:

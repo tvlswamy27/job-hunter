@@ -99,7 +99,10 @@ class Matcher:
         _track, title_pts = self.title_match(job.title)
         job_sk = {s.lower() for s in job.skills}
         matched = sorted(s for s in job.skills if s.lower() in self.my_skills)
-        skill_pts = 0.5 if not job_sk else min(1.0, len(matched) / max(1, min(len(job_sk), 6)))
+        if not job_sk or len(job.description) < 200:     # alert emails: title only, stay neutral
+            skill_pts = 0.5
+        else:
+            skill_pts = min(1.0, len(matched) / max(1, min(len(job_sk), 6)))
         if job.exp_min is None:
             exp_pts = 0.6
         elif job.exp_min <= self.max_years:

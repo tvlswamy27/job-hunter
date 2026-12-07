@@ -129,7 +129,7 @@ jobhunter/
   storage.py       SQLite: jobs, runs, applications
   run.py           the daily pipeline
   __main__.py      command line
-tests/             67 tests; every source is tested against API-shaped sample responses
+tests/             74 tests; every source is tested against API-shaped sample responses
 .github/workflows/ daily.yml · track.yml · tests.yml
 ```
 

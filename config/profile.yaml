@@ -50,8 +50,9 @@ tracks:
       - machine learning analyst
 
 # Words that make a title relevant even if it is not in the lists above.
-title_keywords: [analyst, analytics, "business intelligence", "power bi", "data scientist",
-                 "machine learning", "data science", mis, reporting, insights]
+title_keywords: [analytics, "business intelligence", "power bi", bi, "data scientist", "data analyst",
+                 "data science", "machine learning", mis, reporting, insights, "data management",
+                 "data quality", "data operations", sql, tableau, dashboard]
 
 # Titles containing any of these are skipped (too senior or wrong function).
 exclude_title_words: [senior, "sr.", "sr ", lead, principal, staff, manager, head, director,

@@ -91,6 +91,7 @@ class Source:
         # fetch details for titles that could match.
         self.title_filter = title_filter or (lambda _t: True)
         self.errors: list[str] = []
+        self.not_found: list[str] = []
 
     # helpers -------------------------------------------------------------
     def get(self, url: str, **kw) -> requests.Response:
@@ -121,8 +122,16 @@ class Source:
                 successes += 1
                 streak = 0
             except Exception as e:  # noqa: BLE001 - isolate every company
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if status in (403, 404, 410):
+                    # The company's board name is wrong or it left this ATS: not an outage.
+                    msg = f"{c.get('name', '?')}: board not found ({status}) - fix or remove in companies.yaml"
+                    self.errors.append(msg)
+                    self.not_found.append(c.get("name", "?"))
+                    log.warning("[%s] %s", self.name, msg)
+                    continue
                 streak += 1
-                msg = f"{c.get('name', '?')}: {type(e).__name__}: {str(e)[:120]}"
+                msg = f"{c.get('name', '?')}: {type(e).__name__}: {str(e)[:220]}"
                 self.errors.append(msg)
                 log.warning("[%s] %s", self.name, msg)
                 if successes == 0 and streak >= 4 and len(companies) > 4:

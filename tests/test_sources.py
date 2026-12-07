@@ -80,7 +80,7 @@ def test_smartrecruiters_fetches_details_only_for_relevant_titles(settings):
 
 def test_workday(settings):
     def listing(url, kw):
-        if kw["json"]["searchText"] != "data analyst" or kw["json"]["offset"] > 0:
+        if kw["json"]["searchText"] != "analyst" or kw["json"]["offset"] > 0:
             return {"total": 0, "jobPostings": []}
         return {"total": 3, "jobPostings": [
             {"title": "Data Analyst", "externalPath": "/job/Pune/Data-Analyst_R1", "locationsText": "Pune, India",
@@ -218,3 +218,19 @@ def test_parse_date_variants():
 def test_discover_detect(url, ats, groups):
     assert detect(url) == (ats, groups)
     assert ats in yaml_line("X", ats, groups)
+
+
+def test_wrong_board_names_do_not_stop_the_source(settings):
+    ok = {"jobs": [{"id": 1, "title": "Data Analyst", "location": {"name": "Pune"}}]}
+    routes = [(f"boards/bad{i}/jobs", 404) for i in range(5)] + [("boards/good/jobs", ok)]
+    companies = [{"name": f"Bad{i}", "board": f"bad{i}"} for i in range(5)] + [{"name": "Good", "board": "good"}]
+    src, _ = make(Greenhouse, settings, routes, companies)
+    assert [j.company for j in src.fetch()] == ["Good"]
+    assert src.not_found == [f"Bad{i}" for i in range(5)]
+
+
+def test_api_outage_still_stops_early(settings):
+    routes = [(f"boards/b{i}/jobs", 503) for i in range(6)]
+    src, _ = make(Greenhouse, settings, routes, [{"name": f"B{i}", "board": f"b{i}"} for i in range(6)])
+    with pytest.raises(RuntimeError, match="API looks down"):
+        list(src.fetch())

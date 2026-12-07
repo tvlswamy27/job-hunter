@@ -70,3 +70,9 @@ def test_same_job_from_two_sources_gets_same_key():
     assert make_key(a) == make_key(b)
     c = J(title="Data Analyst", company="Swiggy", location="Pune")
     assert c.key != a.key
+
+
+def test_company_abbreviations_dedupe():
+    a = J(title="Business Analyst", company="i-Sourcing Technologies P. L.", location="Gurugram")
+    b = J(title="Business Analyst", company="i-Sourcing Technologies Private Limited", location="Gurugram")
+    assert a.key == b.key

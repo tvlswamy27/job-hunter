@@ -31,10 +31,20 @@ class Workday(Source):
         api = f"{base}/wday/cxs/{c['tenant']}/{c['site']}"
         seen: set[str] = set()
         max_pages = int(self.opts.get("max_pages_per_keyword", 5))
-        for kw in self.keywords():
+        keywords = self.opts.get("search_keywords") or self.keywords()
+        failures = 0
+        for kw in keywords:
             for page in range(max_pages):
-                data = self.post(f"{api}/jobs", json={"appliedFacets": {}, "limit": self.PAGE,
-                                                      "offset": page * self.PAGE, "searchText": kw}).json()
+                try:
+                    data = self.post(f"{api}/jobs", json={"appliedFacets": {}, "limit": self.PAGE,
+                                                          "offset": page * self.PAGE, "searchText": kw},
+                                     headers={"Content-Type": "application/json", "Accept": "application/json",
+                                              "Origin": base, "Referer": f"{base}/{c['site']}"}).json()
+                except Exception:
+                    failures += 1
+                    if failures == len(keywords):   # every search failed: report the company
+                        raise
+                    break
                 postings = data.get("jobPostings") or []
                 for p in postings:
                     path = p.get("externalPath", "")
