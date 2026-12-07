@@ -1,0 +1,121 @@
+# ---------------------------------------------------------------------------
+# Your search profile. Everything the matcher needs to know about you lives here.
+# Keep contact details OUT of this file: the code repo is public.
+# ---------------------------------------------------------------------------
+
+# Role tracks. "primary" roles score highest; "secondary" roles still match
+# but get a small penalty so analyst roles rank first in the email.
+tracks:
+  primary:
+    name: Data & Business Analytics
+    titles:
+      - data analyst
+      - junior data analyst
+      - associate data analyst
+      - business analyst
+      - junior business analyst
+      - associate business analyst
+      - business data analyst
+      - business intelligence analyst
+      - bi analyst
+      - bi developer
+      - power bi developer
+      - power bi analyst
+      - reporting analyst
+      - mis analyst
+      - mis executive
+      - analytics associate
+      - data analytics associate
+      - product analyst
+      - operations analyst
+      - data operations analyst
+      - insights analyst
+      - decision scientist
+      - analytics engineer
+  secondary:
+    name: Data Science & AI
+    titles:
+      - data scientist
+      - junior data scientist
+      - associate data scientist
+      - machine learning engineer
+      - ml engineer
+      - ai engineer
+      - ai/ml engineer
+      - applied ai engineer
+      - generative ai engineer
+      - llm engineer
+      - nlp engineer
+      - ai analyst
+      - machine learning analyst
+
+# Words that make a title relevant even if it is not in the lists above.
+title_keywords: [analyst, analytics, "business intelligence", "power bi", "data scientist",
+                 "machine learning", "data science", mis, reporting, insights]
+
+# Titles containing any of these are skipped (too senior or wrong function).
+exclude_title_words: [senior, "sr.", "sr ", lead, principal, staff, manager, head, director,
+                      architect, "vice president", vp, iii, iv, intern, internship,
+                      "sales executive", "business development", "account executive",
+                      recruiter, "talent acquisition"]
+
+experience:
+  max_years: 2            # you are 0-2 years
+  hard_exclude_from: 3    # jobs asking 3+ years minimum are dropped
+
+locations:
+  country: India
+  preferred_cities: [Hyderabad, Bengaluru, Chennai, Pune, Mumbai, Gurugram, Noida, Delhi,
+                     Visakhapatnam, Kochi]
+  accept_any_indian_city: true
+  accept_remote_india: true
+  accept_global_remote: false   # remote roles with no India mention
+
+freshness_days: 21              # ignore postings older than this
+
+# Skills you have (used for skill overlap). Aliases are handled in code.
+skills: [SQL, MySQL, Python, Pandas, NumPy, Excel, Advanced Excel, Power BI, DAX,
+         Power Query, Google Sheets, Tableau, Data Visualization, Data Cleaning, ETL,
+         Statistics, Hypothesis Testing, Regression, Forecasting, Scikit-learn,
+         Machine Learning, Predictive Modeling, KPI, Dashboards, Star Schema,
+         Data Modeling, A/B Testing, Customer Analytics, Reporting]
+
+# Plain-text summary of your resume, used for semantic (embedding) matching.
+# Write it in your own words; no phone or email.
+resume_summary: |
+  Entry-level Data Analyst and Business Analyst. B.Tech ECE from NIT Srinagar (2026).
+  Data Analyst Intern at Darwix AI analysing lead and call performance data for real
+  estate and BFSI clients, KPI tracking, automated Excel reporting workflows, data
+  cleaning, validation and dashboards for sales and operations teams.
+  Business Analyst Intern at Alpixn Technologies: analysed 100K+ operational records with
+  SQL and Excel, built Power BI dashboards for KPI tracking and stakeholder reporting,
+  requirements gathering and data validation.
+  Projects: BFSI voice analytics platform with MySQL ETL, data quality checks, SQL
+  analytics, Python EDA, star-schema Power BI model with DAX, logistic regression to
+  predict call escalation. IPL analytics Power BI dashboard with a dimensional model and
+  DAX measures. Personal job market analytics pipeline in Python.
+  Skills: SQL, MySQL, Python, Pandas, NumPy, Scikit-learn, Power BI, DAX, Excel,
+  statistics, forecasting, predictive modeling, customer analytics, business reporting.
+
+# Search terms for sources that need a keyword (Workday, Adzuna, Jooble, SmartRecruiters).
+search_keywords:
+  - data analyst
+  - business analyst
+  - power bi
+  - business intelligence
+  - analytics
+  - data scientist
+  - machine learning
+
+scoring:
+  weights:              # must add up to 100
+    title: 35
+    skills: 25
+    semantic: 20
+    experience: 15
+    location: 5
+  secondary_track_penalty: 5
+  categories:           # minimum score for each label
+    Excellent: 75
+    Good: 60
+    Possible: 45

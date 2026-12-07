@@ -1,0 +1,42 @@
+# Technical settings. Your search preferences are in profile.yaml.
+
+sources:
+  greenhouse:      {enabled: true}
+  lever:           {enabled: true}
+  ashby:           {enabled: true}
+  smartrecruiters: {enabled: true}
+  workday:         {enabled: true, max_pages_per_keyword: 5, fetch_details: true}
+  keka:            {enabled: true}
+  adzuna:          {enabled: true, pages_per_keyword: 2, max_days_old: 14}   # needs ADZUNA_APP_ID / ADZUNA_APP_KEY
+  jooble:          {enabled: true, pages_per_keyword: 1}                     # needs JOOBLE_KEY
+  gmail_alerts:                                                              # needs GMAIL_ADDRESS / GMAIL_APP_PASSWORD
+    enabled: true
+    days_back: 2
+    # Job-alert emails from these sites are read (matched on the sender's domain).
+    sender_domains: [linkedin.com, naukri.com, indeed.com, instahyre.com, cutshort.io,
+                     wellfound.com, foundit.in, iimjobs.com, hirist.tech, glassdoor.co.in]
+    # Emails whose subject contains any of these are not job alerts (application receipts etc.)
+    skip_subjects: ["you applied", "applied for", "application", "feedback on your", "is now active",
+                    "viewed your profile", "recruiter", "interview"]
+
+http:
+  timeout_seconds: 20
+  retries: 3
+  delay_between_requests: 0.5   # seconds, be polite to the APIs
+
+matching:
+  semantic_engine: auto         # auto = embeddings if installed, else TF-IDF
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  llm:
+    enabled: true               # only runs when GEMINI_API_KEY is set
+    model: gemini-flash-latest  # change if Google renames its models
+    max_jobs_per_run: 40        # stays well inside the free tier
+    seconds_between_calls: 5
+
+email:
+  send_when_no_new_matches: true   # a missing email then means the run failed
+  top_in_body: 10
+  min_category_for_email: Good     # Excellent and Good go in the email body
+
+storage:
+  close_after_days_unseen: 7       # mark a job closed if no source has shown it for a week

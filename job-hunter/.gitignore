@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+# Your personal data never goes in the public repo
+data/
+data-repo/
+*.db
+*.xlsx
+*.eml

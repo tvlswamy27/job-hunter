@@ -1,0 +1,3 @@
+# Optional: semantic matching with a small embedding model (CPU only).
+# In GitHub Actions torch is installed from the CPU index first to keep it small.
+sentence-transformers>=3.0

@@ -1,0 +1,170 @@
+# ---------------------------------------------------------------------------
+# Companies to watch, grouped by the hiring system (ATS) they use.
+# Add a company by copying a line. Not sure which ATS a company uses? Put its
+# careers page under `to_discover` and run:  python -m jobhunter discover
+# ---------------------------------------------------------------------------
+
+greenhouse:
+  - {name: "Apna", board: "apna"}
+  - {name: "BrowserStack", board: "browserstack"}
+  - {name: "Cars24", board: "cars24"}
+  - {name: "ClearTax", board: "cleartax"}
+  - {name: "CleverTap", board: "clevertap"}
+  - {name: "Glance", board: "glance"}
+  - {name: "Groww", board: "groww"}
+  - {name: "HackerRank", board: "hackerrank"}
+  - {name: "InMobi", board: "inmobi"}
+  - {name: "Intuit India", board: "intuit"}
+  - {name: "Khatabook", board: "khatabook"}
+  - {name: "Lenskart", board: "lenskart"}
+  - {name: "Navi", board: "navi"}
+  - {name: "Slice", board: "slice"}
+  - {name: "Stripe India", board: "stripe"}
+  - {name: "Uber India Tech", board: "uber"}
+  - {name: "Uniphore", board: "uniphore"}
+  - {name: "Whatfix", board: "whatfix"}
+  - {name: "Zepto", board: "zepto"}
+
+lever:
+  - {name: "Acko", slug: "acko"}
+  - {name: "Affle", slug: "affle"}
+  - {name: "Ather Energy", slug: "atherenergy"}
+  - {name: "Atlassian India", slug: "atlassian"}
+  - {name: "BharatPe", slug: "bharatpe"}
+  - {name: "Blinkit", slug: "blinkit"}
+  - {name: "CRED", slug: "cred"}
+  - {name: "Capillary Technologies", slug: "capillarytech"}
+  - {name: "CarDekho / GirnarSoft", slug: "cardekho"}
+  - {name: "Chargebee", slug: "chargebee"}
+  - {name: "CoinDCX", slug: "coindcx"}
+  - {name: "Country Delight", slug: "countrydelight"}
+  - {name: "Darwinbox", slug: "darwinbox"}
+  - {name: "Fi Money", slug: "fi"}
+  - {name: "Games24x7", slug: "games24x7"}
+  - {name: "Grab India", slug: "grab"}
+  - {name: "HackerEarth", slug: "hackerearth"}
+  - {name: "HealthifyMe", slug: "healthifyme"}
+  - {name: "Kuku FM", slug: "kukufm"}
+  - {name: "LeadSquared", slug: "leadsquared"}
+  - {name: "Licious", slug: "licious"}
+  - {name: "Loco", slug: "loco"}
+  - {name: "MPL (Mobile Premier League)", slug: "mpl"}
+  - {name: "Mamaearth / Honasa", slug: "honasa"}
+  - {name: "Meesho", slug: "meesho"}
+  - {name: "MoEngage", slug: "moengage"}
+  - {name: "Noise", slug: "gonoise"}
+  - {name: "OkCredit", slug: "okcredit"}
+  - {name: "Paytm", slug: "paytm"}
+  - {name: "PharmEasy", slug: "pharmeasy"}
+  - {name: "PhysicsWallah", slug: "pw"}
+  - {name: "Pocket FM", slug: "pocketfm"}
+  - {name: "Porter", slug: "porter"}
+  - {name: "Purplle", slug: "purplle"}
+  - {name: "Rapido", slug: "rapido"}
+  - {name: "Rebel Foods", slug: "rebelfoods"}
+  - {name: "Shadowfax", slug: "shadowfax"}
+  - {name: "ShareChat / Mohalla Tech", slug: "sharechat"}
+  - {name: "SirionLabs", slug: "sirionlabs"}
+  - {name: "Spinny", slug: "spinny"}
+  - {name: "Spotify", slug: "spotify"}
+  - {name: "Tata 1mg", slug: "1mg"}
+  - {name: "Unacademy", slug: "unacademy"}
+  - {name: "Urban Company", slug: "urbancompany"}
+  - {name: "WinZO", slug: "winzo"}
+  - {name: "boAt", slug: "boat-lifestyle"}
+
+ashby:
+  - {name: "Sarvam AI", board: "sarvam"}
+  - {name: "Ultrahuman", board: "ultrahuman"}
+
+smartrecruiters:
+  - {name: "Bosch", company_id: "Bosch"}
+  - {name: "Freshworks", company_id: "freshworks"}
+  - {name: "Icertis", company_id: "icertis"}
+  - {name: "Lowe's India", company_id: "lowesindia"}
+  - {name: "Nykaa", company_id: "nykaa"}
+  - {name: "RateGain", company_id: "rategain"}
+  - {name: "Target India", company_id: "targetindia"}
+  - {name: "WNS Global Services", company_id: "wnsglobal"}
+
+# Workday: copy the careers URL, e.g. https://mastercard.wd1.myworkdayjobs.com/CorporateCareers
+#   tenant = mastercard, host = wd1, site = CorporateCareers
+workday:
+  - {name: "Mastercard", tenant: "mastercard", host: "wd1", site: "CorporateCareers"}
+  - {name: "NVIDIA", tenant: "nvidia", host: "wd5", site: "NVIDIAExternalCareerSite"}
+  - {name: "Salesforce", tenant: "salesforce", host: "wd12", site: "External_Career_Site"}
+  - {name: "Adobe", tenant: "adobe", host: "wd5", site: "external_experienced"}
+
+# Keka (popular with Indian startups): careers page looks like https://<tenant>.keka.com/careers
+#   Add entries here, or let `python -m jobhunter discover` find them.
+keka: []
+
+# Career pages whose ATS is not known yet. `discover` checks each one and prints
+# the YAML line to add above.
+to_discover:
+  - {name: "ABB", url: "https://careers.abb/global/en"}
+  - {name: "Accenture", url: "https://www.accenture.com/in-en/careers"}
+  - {name: "Adobe", url: "https://adobe.wd5.myworkdayjobs.com/external_experienced"}
+  - {name: "Airbus", url: "https://www.airbus.com/en/careers"}
+  - {name: "Amazon", url: "https://amazon.jobs/en/locations/bangalore-india"}
+  - {name: "Amgen", url: "https://careers.amgen.com"}
+  - {name: "Applied Materials", url: "https://appliedmaterials.wd1.myworkdayjobs.com/Applied_Materials_Careers"}
+  - {name: "Aptiv", url: "https://aptiv.wd1.myworkdayjobs.com/Aptiv_Careers"}
+  - {name: "Barclays", url: "https://search.jobs.barclays/location/india-jobs/13014/1269750/2"}
+  - {name: "Birlasoft", url: "https://careers.birlasoft.com"}
+  - {name: "Bristol Myers Squibb", url: "https://careers.bms.com/jobs"}
+  - {name: "Capgemini", url: "https://www.capgemini.com/in-en/careers"}
+  - {name: "Cisco", url: "https://jobs.cisco.com"}
+  - {name: "Citi", url: "https://jobs.citi.com/location/india-jobs/287/1269750/2"}
+  - {name: "Coforge", url: "https://www.coforge.com/careers"}
+  - {name: "Cognizant", url: "https://careers.cognizant.com/global/en"}
+  - {name: "Comprinno Technologies", url: "https://comprinno.net/careers"}
+  - {name: "DHL", url: "https://careers.dhl.com"}
+  - {name: "Danaher", url: "https://jobs.danaher.com"}
+  - {name: "Deloitte", url: "https://www2.deloitte.com/ui/en/careers"}
+  - {name: "Discover Dollar", url: "https://discoverdollar.com/careers"}
+  - {name: "E2M Solutions", url: "https://www.e2msolutions.com/careers"}
+  - {name: "EXL", url: "https://www.exlservice.com/careers"}
+  - {name: "EY", url: "https://www.ey.com/en_in/careers"}
+  - {name: "Ecolab", url: "https://jobs.ecolab.com"}
+  - {name: "Experian", url: "https://www.experian.in/careers"}
+  - {name: "Fidelity Investments", url: "https://india.fidelity.com/careers"}
+  - {name: "First Advantage", url: "https://fadv.com/careers"}
+  - {name: "Fractal Analytics", url: "https://fractal.ai/careers"}
+  - {name: "Gartner", url: "https://jobs.gartner.com/locations/india"}
+  - {name: "Genpact", url: "https://www.genpact.com/careers"}
+  - {name: "GlobalFoundries", url: "https://gf.com/careers"}
+  - {name: "HCLTech", url: "https://www.hcltech.com/careers"}
+  - {name: "Haptik", url: "https://haptik.ai/careers"}
+  - {name: "Hasura", url: "https://hasura.io/careers"}
+  - {name: "Husky Technologies", url: "https://husky.wd3.myworkdayjobs.com/en-US/Husky_Careers"}
+  - {name: "IBM", url: "https://www.ibm.com/careers/in-en"}
+  - {name: "Infosys", url: "https://www.infosys.com/careers"}
+  - {name: "JPMorgan Chase", url: "https://careers.jpmorgan.com/global/en/home"}
+  - {name: "KPMG", url: "https://home.kpmg/in/en/home/careers.html"}
+  - {name: "Krutrim", url: "https://krutrim.com/careers"}
+  - {name: "LTIMindtree", url: "https://careers.ltimindtree.com"}
+  - {name: "Labcorp", url: "https://careers.labcorp.com/global/en"}
+  - {name: "LatentView Analytics", url: "https://www.latentview.com/careers"}
+  - {name: "Mad Street Den (Vue.ai)", url: "https://vue.ai/careers"}
+  - {name: "Mastercard", url: "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"}
+  - {name: "Mphasis", url: "https://careers.mphasis.com"}
+  - {name: "Mu Sigma", url: "https://www.mu-sigma.com/careers"}
+  - {name: "NatWest Group", url: "https://jobs.natwestgroup.com/location/india-jobs/168/1269750/2"}
+  - {name: "Observe.ai", url: "https://www.observe.ai/careers"}
+  - {name: "Oneture Technologies", url: "https://oneture.com/careers"}
+  - {name: "Persistent Systems", url: "https://careers.persistent.com"}
+  - {name: "Postman", url: "https://www.postman.com/company/careers"}
+  - {name: "PwC", url: "https://www.pwc.in/careers"}
+  - {name: "Qualcomm", url: "https://www.qualcomm.com/company/careers"}
+  - {name: "State Street", url: "https://statestreet.wd1.myworkdayjobs.com/Global"}
+  - {name: "TCS", url: "https://ibegin.tcs.com"}
+  - {name: "Target Corporation", url: "https://corporate.target.com/careers/india"}
+  - {name: "Tech Mahindra", url: "https://careers.techmahindra.com"}
+  - {name: "The Cigna Group", url: "https://jobs.thecignagroup.com"}
+  - {name: "Thermo Fisher Scientific", url: "https://jobs.thermofisher.com/global/en"}
+  - {name: "Tiger Analytics", url: "https://www.tigeranalytics.com/careers"}
+  - {name: "UST", url: "https://careers.ust.com"}
+  - {name: "Wipro", url: "https://careers.wipro.com"}
+  - {name: "Wysa", url: "https://www.wysa.com/careers"}
+  - {name: "Yellow.ai", url: "https://yellow.ai/careers"}

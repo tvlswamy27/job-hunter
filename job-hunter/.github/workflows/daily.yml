@@ -1,0 +1,92 @@
+name: Daily job hunt
+
+on:
+  schedule:
+    # 03:12 UTC = 08:42 IST. Off the hour on purpose: GitHub delays busy :00 slots,
+    # so the email normally lands a little before 9 AM.
+    - cron: "12 3 * * *"
+  workflow_dispatch:            # "Run workflow" button for a manual run
+    inputs:
+      send_email:
+        description: "Send the email"
+        type: boolean
+        default: true
+
+concurrency:
+  group: jobhunter-data         # never two runs writing the database at once
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write                # lets the last step keep this schedule alive
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Get your private data (database + reports)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.DATA_REPO }}          # e.g. yourname/job-hunter-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data-repo
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ai.txt
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          # small CPU-only torch, then the embedding library
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ai.txt
+
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2-v1
+
+      - name: Find, match and email jobs
+        env:
+          JOBHUNTER_DATA_DIR: data-repo
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
+            python -m jobhunter run --no-email
+          else
+            python -m jobhunter run
+          fi
+
+      - name: Save the database back to your private repo
+        if: always()
+        working-directory: data-repo
+        run: |
+          git config user.name  "job-hunter-bot"
+          git config user.email "job-hunter-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Daily run $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Keep the schedule alive
+        # GitHub pauses schedules in public repos after 60 days without activity.
+        # Re-enabling the workflow each run resets that counter.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable" || true
