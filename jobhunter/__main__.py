@@ -85,16 +85,27 @@ def cmd_test_source(args, settings) -> int:
 
 def cmd_discover(args, settings) -> int:
     from jobhunter.sources.base import make_session  # noqa: PLC0415
-    from jobhunter.sources.discover import discover  # noqa: PLC0415
+    from jobhunter.sources.discover import discover, report_text  # noqa: PLC0415
     todo = settings.companies.get("to_discover") or []
     results = discover(todo[: args.limit] if args.limit else todo, make_session(settings))
-    found = [r for r in results if "yaml" in r]
-    for r in results:
-        print(f"{r['name']:<35} {r['status']}")
-    if found:
-        print("\nAdd these to config/companies.yaml (and remove them from to_discover):\n")
-        for r in found:
-            print(r["yaml"])
+    text = report_text(results)
+    print(text)
+    if args.email:
+        from email.message import EmailMessage  # noqa: PLC0415
+
+        from jobhunter.report.emailer import send  # noqa: PLC0415
+        user, pw = settings.secret("GMAIL_ADDRESS"), settings.secret("GMAIL_APP_PASSWORD")
+        if not (user and pw):
+            print("Gmail secrets not set; not emailing.")
+            return 1
+        msg = EmailMessage()
+        msg["From"], msg["To"] = f"Job Hunter <{user}>", settings.secret("EMAIL_TO") or user
+        found = sum("yaml" in r for r in results)
+        msg["Subject"] = f"Job Hunter - company discovery: {found} of {len(results)} boards found"
+        msg.set_content("Paste the lines below into config/companies.yaml and remove those companies "
+                        "from to_discover.\n\n" + text)
+        send(msg, user, pw)
+        print("Emailed the result.")
     return 0
 
 
@@ -139,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
 
     d = sub.add_parser("discover", help="find the ATS behind career pages")
     d.add_argument("--limit", type=int, default=0)
+    d.add_argument("--email", action="store_true", help="email the result to yourself")
     d.set_defaults(fn=cmd_discover)
 
     st = sub.add_parser("stats", help="recent runs")

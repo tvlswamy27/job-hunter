@@ -94,7 +94,9 @@ Marking *applied* sets a follow-up date 7 days out. The tracker appears in the n
 Public workflow logs show only the ID, never the company.
 
 ## Adding companies
-Edit `config/companies.yaml`. For a company whose hiring system you don't know, add its careers page under
+Edit `config/companies.yaml`. Easiest way to fix or add many: put them under `to_discover` with their careers
+page, then run Actions → **Discover company job boards**. It checks each one on GitHub, verifies the board
+against the live API, and emails you the exact lines to paste in. For a company whose hiring system you don't know, add its careers page under
 `to_discover` and run locally:
 
 ```bash
@@ -129,8 +131,8 @@ jobhunter/
   storage.py       SQLite: jobs, runs, applications
   run.py           the daily pipeline
   __main__.py      command line
-tests/             74 tests; every source is tested against API-shaped sample responses
-.github/workflows/ daily.yml · track.yml · tests.yml
+tests/             76 tests; every source is tested against API-shaped sample responses
+.github/workflows/ daily.yml · track.yml · discover.yml · tests.yml
 ```
 
 ## Design notes

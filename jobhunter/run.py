@@ -118,6 +118,9 @@ def run(settings: Settings, only: list[str] | None = None, send: bool = True, dr
     new_keys = []
     for j in jobs:
         if j.excluded in NOT_STORED:
+            if j.key in existing:        # was stored earlier, rules changed: take it out of the matches
+                store.db.execute("UPDATE jobs SET excluded = ?, category = '', last_seen = ? WHERE key = ?",
+                                 (j.excluded, seen_at, j.key))
             continue
         if store.upsert(j, seen_at) and not j.excluded and j.category in MATCH_CATEGORIES:
             new_keys.append(j.key)

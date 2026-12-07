@@ -86,7 +86,7 @@ class Source:
         self.opts = settings.source_opts(self.name)
         http = settings.settings.get("http", {})
         self.timeout = http.get("timeout_seconds", 20)
-        self.delay = http.get("delay_between_requests", 0.5)
+        self.delay = self.opts.get("delay_between_requests", http.get("delay_between_requests", 0.5))
         # Used by sources that pay per extra request (detail pages) so they only
         # fetch details for titles that could match.
         self.title_filter = title_filter or (lambda _t: True)

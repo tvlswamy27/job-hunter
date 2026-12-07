@@ -10,6 +10,7 @@ sources:
     max_pages_per_keyword: 5
     fetch_details: true
     search_keywords: [analyst, analytics, power bi, data scientist]   # few broad searches per company
+    delay_between_requests: 2.5     # Workday answers "429 too many requests" when we go faster
   keka:            {enabled: true}
   adzuna:          {enabled: true, pages_per_keyword: 2, max_days_old: 14}   # needs ADZUNA_APP_ID / ADZUNA_APP_KEY
   jooble:          {enabled: true, pages_per_keyword: 1}                     # needs JOOBLE_KEY

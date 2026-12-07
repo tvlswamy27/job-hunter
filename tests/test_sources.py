@@ -217,7 +217,7 @@ def test_parse_date_variants():
 ])
 def test_discover_detect(url, ats, groups):
     assert detect(url) == (ats, groups)
-    assert ats in yaml_line("X", ats, groups)
+    assert yaml_line("X", ats, groups).startswith('  - {name: "X"')
 
 
 def test_wrong_board_names_do_not_stop_the_source(settings):
@@ -234,3 +234,19 @@ def test_api_outage_still_stops_early(settings):
     src, _ = make(Greenhouse, settings, routes, [{"name": f"B{i}", "board": f"b{i}"} for i in range(6)])
     with pytest.raises(RuntimeError, match="API looks down"):
         list(src.fetch())
+
+
+def test_discover_guesses_and_verifies_board_names(monkeypatch):
+    from jobhunter.sources.discover import discover_one, report_text, slug_guesses
+    monkeypatch.setattr("jobhunter.sources.discover.time.sleep", lambda s: None)
+    assert slug_guesses("Mamaearth / Honasa")[0] == "mamaearth"
+    assert "urbancompany" in slug_guesses("Urban Company")
+    session = FakeSession([("careers.example.com", "<html>Join us</html>"),
+                           ("boards-api.greenhouse.io/v1/boards/urbancompany/jobs", {"jobs": [{"id": 1}]})])
+    r = discover_one({"name": "Urban Company", "url": "https://careers.example.com"}, session)
+    assert r["ats"] == "greenhouse" and r["yaml"] == '  - {name: "Urban Company", board: "urbancompany"}'
+    page = '<a href="https://jobs.lever.co/acko/123">Apply</a>'
+    session = FakeSession([("acko.com/careers", page), ("api.lever.co/v0/postings/acko", [{"id": 1}, {"id": 2}])])
+    r = discover_one({"name": "Acko", "url": "https://acko.com/careers"}, session)
+    assert r["status"].startswith("lever (2 open jobs")
+    assert "lever:" in report_text([r])

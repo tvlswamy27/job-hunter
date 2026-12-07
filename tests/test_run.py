@@ -140,3 +140,12 @@ def test_llm_fills_unknown_experience(settings, tfidf, monkeypatch):
     # second run reuses the stored AI read: no new call
     run(settings, only=["greenhouse"], instances=inst, semantic=tfidf)
     assert calls == ["Data Analyst"]
+
+
+def test_rules_change_removes_old_matches(settings, tfidf):
+    inst = {"greenhouse": FakeSource([job("Credit Analyst", "Bank", "Mumbai", "", sid="c1")])}
+    settings.profile["title_keywords"] = ["analyst"]          # old, looser rule
+    from jobhunter.run import run as run_
+    assert run_(settings, only=["greenhouse"], instances=inst, semantic=tfidf)["open_matches"] == 1
+    settings.profile["title_keywords"] = ["analytics"]        # new rule rejects it
+    assert run_(settings, only=["greenhouse"], instances=inst, semantic=tfidf)["open_matches"] == 0

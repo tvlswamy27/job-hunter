@@ -23,6 +23,10 @@ class FakeResponse:
         self._payload, self.url, self.status_code = payload, url, status
         self.text = payload if isinstance(payload, str) else json.dumps(payload)
 
+    @property
+    def ok(self):
+        return self.status_code < 400
+
     def json(self):
         return copy.deepcopy(self._payload)
 

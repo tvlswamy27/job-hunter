@@ -5,77 +5,24 @@
 # ---------------------------------------------------------------------------
 
 greenhouse:
-  - {name: "Apna", board: "apna"}
-  - {name: "BrowserStack", board: "browserstack"}
-  - {name: "Cars24", board: "cars24"}
-  - {name: "ClearTax", board: "cleartax"}
-  - {name: "CleverTap", board: "clevertap"}
   - {name: "Glance", board: "glance"}
   - {name: "Groww", board: "groww"}
   - {name: "HackerRank", board: "hackerrank"}
   - {name: "InMobi", board: "inmobi"}
-  - {name: "Intuit India", board: "intuit"}
-  - {name: "Khatabook", board: "khatabook"}
-  - {name: "Lenskart", board: "lenskart"}
-  - {name: "Navi", board: "navi"}
   - {name: "Slice", board: "slice"}
   - {name: "Stripe India", board: "stripe"}
-  - {name: "Uber India Tech", board: "uber"}
-  - {name: "Uniphore", board: "uniphore"}
-  - {name: "Whatfix", board: "whatfix"}
-  - {name: "Zepto", board: "zepto"}
 
 lever:
-  - {name: "Acko", slug: "acko"}
-  - {name: "Affle", slug: "affle"}
-  - {name: "Ather Energy", slug: "atherenergy"}
-  - {name: "Atlassian India", slug: "atlassian"}
-  - {name: "BharatPe", slug: "bharatpe"}
-  - {name: "Blinkit", slug: "blinkit"}
   - {name: "CRED", slug: "cred"}
-  - {name: "Capillary Technologies", slug: "capillarytech"}
-  - {name: "CarDekho / GirnarSoft", slug: "cardekho"}
-  - {name: "Chargebee", slug: "chargebee"}
-  - {name: "CoinDCX", slug: "coindcx"}
-  - {name: "Country Delight", slug: "countrydelight"}
-  - {name: "Darwinbox", slug: "darwinbox"}
   - {name: "Fi Money", slug: "fi"}
-  - {name: "Games24x7", slug: "games24x7"}
-  - {name: "Grab India", slug: "grab"}
-  - {name: "HackerEarth", slug: "hackerearth"}
-  - {name: "HealthifyMe", slug: "healthifyme"}
-  - {name: "Kuku FM", slug: "kukufm"}
-  - {name: "LeadSquared", slug: "leadsquared"}
-  - {name: "Licious", slug: "licious"}
-  - {name: "Loco", slug: "loco"}
-  - {name: "MPL (Mobile Premier League)", slug: "mpl"}
-  - {name: "Mamaearth / Honasa", slug: "honasa"}
   - {name: "Meesho", slug: "meesho"}
-  - {name: "MoEngage", slug: "moengage"}
-  - {name: "Noise", slug: "gonoise"}
-  - {name: "OkCredit", slug: "okcredit"}
   - {name: "Paytm", slug: "paytm"}
-  - {name: "PharmEasy", slug: "pharmeasy"}
-  - {name: "PhysicsWallah", slug: "pw"}
   - {name: "Pocket FM", slug: "pocketfm"}
   - {name: "Porter", slug: "porter"}
-  - {name: "Purplle", slug: "purplle"}
-  - {name: "Rapido", slug: "rapido"}
-  - {name: "Rebel Foods", slug: "rebelfoods"}
-  - {name: "Shadowfax", slug: "shadowfax"}
-  - {name: "ShareChat / Mohalla Tech", slug: "sharechat"}
-  - {name: "SirionLabs", slug: "sirionlabs"}
-  - {name: "Spinny", slug: "spinny"}
   - {name: "Spotify", slug: "spotify"}
-  - {name: "Tata 1mg", slug: "1mg"}
-  - {name: "Unacademy", slug: "unacademy"}
-  - {name: "Urban Company", slug: "urbancompany"}
-  - {name: "WinZO", slug: "winzo"}
-  - {name: "boAt", slug: "boat-lifestyle"}
 
 ashby:
   - {name: "Sarvam AI", board: "sarvam"}
-  - {name: "Ultrahuman", board: "ultrahuman"}
 
 smartrecruiters:
   - {name: "Bosch", company_id: "Bosch"}
@@ -168,3 +115,56 @@ to_discover:
   - {name: "Wipro", url: "https://careers.wipro.com"}
   - {name: "Wysa", url: "https://www.wysa.com/careers"}
   - {name: "Yellow.ai", url: "https://yellow.ai/careers"}
+  - {name: "Acko", url: "https://jobs.lever.co/acko"}
+  - {name: "Affle", url: "https://jobs.lever.co/affle"}
+  - {name: "Apna", url: "https://apna.co/careers"}
+  - {name: "Ather Energy", url: "https://jobs.lever.co/atherenergy"}
+  - {name: "Atlassian India", url: "https://atlassian.com/company/careers"}
+  - {name: "BharatPe", url: "https://jobs.lever.co/bharatpe"}
+  - {name: "Blinkit", url: "https://blinkit.com/careers"}
+  - {name: "BrowserStack", url: "https://browserstack.com/careers"}
+  - {name: "Capillary Technologies", url: "https://jobs.lever.co/capillarytech"}
+  - {name: "CarDekho / GirnarSoft", url: "https://jobs.lever.co/cardekho"}
+  - {name: "Cars24", url: "https://cars24.com/careers"}
+  - {name: "Chargebee", url: "https://jobs.lever.co/chargebee"}
+  - {name: "ClearTax", url: "https://cleartax.in/s/careers"}
+  - {name: "CleverTap", url: "https://clevertap.com/careers"}
+  - {name: "CoinDCX", url: "https://jobs.lever.co/coindcx"}
+  - {name: "Country Delight", url: "https://jobs.lever.co/countrydelight"}
+  - {name: "Darwinbox", url: "https://jobs.lever.co/darwinbox"}
+  - {name: "Games24x7", url: "https://jobs.lever.co/games24x7"}
+  - {name: "Grab India", url: "https://jobs.lever.co/grab"}
+  - {name: "HackerEarth", url: "https://jobs.lever.co/hackerearth"}
+  - {name: "HealthifyMe", url: "https://jobs.lever.co/healthifyme"}
+  - {name: "Intuit India", url: "https://intuit.com/careers"}
+  - {name: "Khatabook", url: "https://khatabook.com/careers"}
+  - {name: "Kuku FM", url: "https://jobs.lever.co/kukufm"}
+  - {name: "LeadSquared", url: "https://jobs.lever.co/leadsquared"}
+  - {name: "Lenskart", url: "https://lenskart.com/careers"}
+  - {name: "Licious", url: "https://jobs.lever.co/licious"}
+  - {name: "Loco", url: "https://jobs.lever.co/loco"}
+  - {name: "MPL (Mobile Premier League)", url: "https://jobs.lever.co/mpl"}
+  - {name: "Mamaearth / Honasa", url: "https://jobs.lever.co/honasa"}
+  - {name: "MoEngage", url: "https://jobs.lever.co/moengage"}
+  - {name: "Navi", url: "https://navi.com/careers"}
+  - {name: "Noise", url: "https://jobs.lever.co/gonoise"}
+  - {name: "OkCredit", url: "https://jobs.lever.co/okcredit"}
+  - {name: "PharmEasy", url: "https://jobs.lever.co/pharmeasy"}
+  - {name: "PhysicsWallah", url: "https://jobs.lever.co/pw"}
+  - {name: "Purplle", url: "https://jobs.lever.co/purplle"}
+  - {name: "Rapido", url: "https://jobs.lever.co/rapido"}
+  - {name: "Rebel Foods", url: "https://jobs.lever.co/rebelfoods"}
+  - {name: "Shadowfax", url: "https://jobs.lever.co/shadowfax"}
+  - {name: "ShareChat / Mohalla Tech", url: "https://jobs.lever.co/sharechat"}
+  - {name: "SirionLabs", url: "https://jobs.lever.co/sirionlabs"}
+  - {name: "Spinny", url: "https://jobs.lever.co/spinny"}
+  - {name: "Tata 1mg", url: "https://jobs.lever.co/1mg"}
+  - {name: "Uber India Tech", url: "https://uber.com/careers"}
+  - {name: "Ultrahuman", url: "https://ultrahuman.com/careers"}
+  - {name: "Unacademy", url: "https://jobs.lever.co/unacademy"}
+  - {name: "Uniphore", url: "https://uniphore.com/careers"}
+  - {name: "Urban Company", url: "https://jobs.lever.co/urbancompany"}
+  - {name: "Whatfix", url: "https://whatfix.com/careers"}
+  - {name: "WinZO", url: "https://jobs.lever.co/winzo"}
+  - {name: "Zepto", url: "https://zeptonow.com/careers"}
+  - {name: "boAt", url: "https://jobs.lever.co/boat-lifestyle"}
