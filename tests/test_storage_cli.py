@@ -46,6 +46,7 @@ def test_application_status_validation(tmp_path):
 
 def test_cli_track(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("JOBHUNTER_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)   # CI hides company names in its output
     store = Store(tmp_path / "jobs.db")
     j, _ = stored_job(store)
     store.close()
