@@ -45,34 +45,19 @@ workday:
   - {name: "Bristol Myers Squibb", tenant: "bristolmyerssquibb", host: "wd5", site: "BMS"}
   - {name: "Genpact", tenant: "genpact", host: "wd108", site: "External_Careers"}
   - {name: "Uniphore", tenant: "uniphore", host: "wd503", site: "Uniphore"}
+  - {name: "Citi", tenant: "citi", host: "wd5", site: "2"}
+  - {name: "Accenture", tenant: "accenture", host: "wd103", site: "AccentureCareers"}
+  - {name: "Barclays", tenant: "barclays", host: "wd3", site: "External_Career_Site_Barclays"}
+  - {name: "Danaher", tenant: "danaher", host: "wd1", site: "DanaherJobs"}
+  - {name: "Ecolab", tenant: "ecolab", host: "wd1", site: "Ecolab_External"}
 
 # Keka (popular with Indian startups): careers page looks like https://<tenant>.keka.com/careers
 #   Add entries here, or let `python -m jobhunter discover` find them.
 keka: []
 
-# Workday addresses to verify: run Actions -> "Discover company job boards".
-to_discover:
-  - {name: "Target Corporation", url: "https://target.wd5.myworkdayjobs.com/targetcareers"}
-  - {name: "Walmart Global Tech", url: "https://walmart.wd5.myworkdayjobs.com/WalmartExternal"}
-  - {name: "Citi", url: "https://citi.wd5.myworkdayjobs.com/2"}
-  - {name: "Fidelity Investments", url: "https://fmr.wd1.myworkdayjobs.com/FidelityCareers"}
-  - {name: "Thermo Fisher Scientific", url: "https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers"}
-  - {name: "Danaher", url: "https://danaher.wd1.myworkdayjobs.com/DanaherJobs"}
-  - {name: "State Street", url: "https://statestreet.wd1.myworkdayjobs.com/Global"}
-  - {name: "The Cigna Group", url: "https://cigna.wd5.myworkdayjobs.com/cignacareers"}
-  - {name: "Amgen", url: "https://amgen.wd1.myworkdayjobs.com/Careers"}
-  - {name: "Labcorp", url: "https://labcorp.wd1.myworkdayjobs.com/External"}
-  - {name: "Aptiv", url: "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS"}
-  - {name: "GlobalFoundries", url: "https://globalfoundries.wd1.myworkdayjobs.com/External"}
-  - {name: "Qualcomm", url: "https://qualcomm.wd5.myworkdayjobs.com/External"}
-  - {name: "Airbus", url: "https://ag.wd3.myworkdayjobs.com/Airbus"}
-  - {name: "NatWest Group", url: "https://natwestgroup.wd3.myworkdayjobs.com/NatWestGroup_External"}
-  - {name: "Experian", url: "https://experian.wd3.myworkdayjobs.com/ExperianCareers"}
-  - {name: "Gartner", url: "https://gartner.wd5.myworkdayjobs.com/EXT"}
-  - {name: "Ecolab", url: "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External"}
-  - {name: "Barclays", url: "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays"}
-  - {name: "Accenture", url: "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"}
+# Career pages to check: add {name, url} lines here, then run Actions -> "Discover company job boards".
+to_discover: []
 
 # Checked on 07 Dec 2026: no public job board the pipeline can read (custom careers sites,
 # Darwinbox or Zoho). Their jobs still reach you through Indeed / LinkedIn / Naukri alerts.
-no_public_board: ["ABB", "Acko", "Adobe", "Affle", "Amazon", "Apna", "Applied Materials", "Ather Energy", "Atlassian India", "BharatPe", "Birlasoft", "Blinkit", "BrowserStack", "Capgemini", "Capillary Technologies", "CarDekho / GirnarSoft", "Cars24", "Chargebee", "Cisco", "ClearTax", "CleverTap", "Coforge", "Cognizant", "CoinDCX", "Comprinno Technologies", "Country Delight", "DHL", "Darwinbox", "Deloitte", "Discover Dollar", "E2M Solutions", "EXL", "EY", "First Advantage", "Fractal Analytics", "Games24x7", "Grab India", "HCLTech", "HackerEarth", "Haptik", "Hasura", "HealthifyMe", "Husky Technologies", "IBM", "Infosys", "Intuit India", "JPMorgan Chase", "KPMG", "Khatabook", "Krutrim", "Kuku FM", "LTIMindtree", "LatentView Analytics", "LeadSquared", "Lenskart", "Licious", "Loco", "MPL (Mobile Premier League)", "Mad Street Den (Vue.ai)", "Mamaearth / Honasa", "MoEngage", "Mphasis", "Mu Sigma", "Navi", "Noise", "OkCredit", "Oneture Technologies", "Persistent Systems", "PharmEasy", "PhysicsWallah", "Postman", "Purplle", "PwC", "Rapido", "Rebel Foods", "Shadowfax", "ShareChat / Mohalla Tech", "SirionLabs", "Spinny", "TCS", "Tata 1mg", "Tech Mahindra", "Tiger Analytics", "UST", "Uber India Tech", "Ultrahuman", "Unacademy", "Urban Company", "Whatfix", "WinZO", "Wipro", "Wysa", "Yellow.ai", "Zepto", "boAt"]
+no_public_board: ["ABB", "Acko", "Adobe", "Affle", "Airbus", "Amazon", "Amgen", "Apna", "Applied Materials", "Aptiv", "Ather Energy", "Atlassian India", "BharatPe", "Birlasoft", "Blinkit", "BrowserStack", "Capgemini", "Capillary Technologies", "CarDekho / GirnarSoft", "Cars24", "Chargebee", "Cisco", "ClearTax", "CleverTap", "Coforge", "Cognizant", "CoinDCX", "Comprinno Technologies", "Country Delight", "DHL", "Darwinbox", "Deloitte", "Discover Dollar", "E2M Solutions", "EXL", "EY", "Experian", "Fidelity Investments", "First Advantage", "Fractal Analytics", "Games24x7", "Gartner", "GlobalFoundries", "Grab India", "HCLTech", "HackerEarth", "Haptik", "Hasura", "HealthifyMe", "Husky Technologies", "IBM", "Infosys", "Intuit India", "JPMorgan Chase", "KPMG", "Khatabook", "Krutrim", "Kuku FM", "LTIMindtree", "Labcorp", "LatentView Analytics", "LeadSquared", "Lenskart", "Licious", "Loco", "MPL (Mobile Premier League)", "Mad Street Den (Vue.ai)", "Mamaearth / Honasa", "MoEngage", "Mphasis", "Mu Sigma", "NatWest Group", "Navi", "Noise", "OkCredit", "Oneture Technologies", "Persistent Systems", "PharmEasy", "PhysicsWallah", "Postman", "Purplle", "PwC", "Qualcomm", "Rapido", "Rebel Foods", "Shadowfax", "ShareChat / Mohalla Tech", "SirionLabs", "Spinny", "State Street", "TCS", "Target Corporation", "Tata 1mg", "Tech Mahindra", "The Cigna Group", "Thermo Fisher Scientific", "Tiger Analytics", "UST", "Uber India Tech", "Ultrahuman", "Unacademy", "Urban Company", "Walmart Global Tech", "Whatfix", "WinZO", "Wipro", "Wysa", "Yellow.ai", "Zepto", "boAt"]
