@@ -2,9 +2,12 @@ name: Daily job hunt
 
 on:
   schedule:
-    # 03:12 UTC = 08:42 IST. Off the hour on purpose: GitHub delays busy :00 slots,
-    # so the email normally lands a little before 9 AM.
-    - cron: "12 3 * * *"
+    # GitHub's free scheduler can delay or skip a run at busy times, so there are three
+    # slots. The first one that runs sends the email; the later ones see that today's
+    # run is done and stop in seconds.  (UTC -> IST: +5:30)
+    - cron: "12 3 * * *"     # 08:42 IST
+    - cron: "47 4 * * *"     # 10:17 IST
+    - cron: "17 6 * * *"     # 11:47 IST
   workflow_dispatch:            # "Run workflow" button for a manual run
     inputs:
       send_email:
@@ -69,6 +72,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
             python -m jobhunter run --no-email
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python -m jobhunter run --skip-if-done-today
           else
             python -m jobhunter run
           fi

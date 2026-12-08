@@ -54,3 +54,22 @@ def test_cli_track(tmp_path, monkeypatch, capsys):
     assert "Marked 'Data Analyst' at Acme as applied" in capsys.readouterr().out
     assert main(["track", "zzzzzzzz", "applied"]) == 1
     assert main(["stats"]) == 0
+
+
+def test_skip_if_done_today(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("JOBHUNTER_DATA_DIR", str(tmp_path))
+    store = Store(tmp_path / "jobs.db")
+    rid = store.start_run()
+    store.finish_run(rid, "ok", scanned=1)
+    store.close()
+    assert main(["run", "--skip-if-done-today"]) == 0
+    assert "already finished" in capsys.readouterr().out
+
+
+def test_failed_run_does_not_count_as_done(tmp_path):
+    from jobhunter.run import IST
+    store = Store(tmp_path / "jobs.db")
+    store.finish_run(store.start_run(), "failed")
+    assert not store.succeeded_today(IST)
+    store.finish_run(store.start_run(), "partial")
+    assert store.succeeded_today(IST)

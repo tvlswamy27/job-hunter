@@ -28,7 +28,14 @@ def _setup_logging(verbose: bool) -> None:
 
 
 def cmd_run(args, settings) -> int:
-    from jobhunter.run import run  # noqa: PLC0415 - keeps `track` fast
+    from jobhunter.run import IST, run  # noqa: PLC0415 - keeps `track` fast
+    if args.skip_if_done_today:
+        store = Store(settings.db_path)
+        done = store.succeeded_today(IST)
+        store.close()
+        if done:
+            print("Today's run already finished; nothing to do (backup schedule slot).")
+            return 0
     only = [s.strip() for s in args.only.split(",")] if args.only else None
     summary = run(settings, only=only, send=not args.no_email, dry_run=args.dry_run)
     print(f"\nScanned {summary['scanned']} | unique {summary['unique']} | new {summary['new_jobs']} | "
@@ -133,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-email", action="store_true")
     r.add_argument("--dry-run", action="store_true", help="save the email as .eml instead of sending")
     r.add_argument("--only", help="comma separated source names")
+    r.add_argument("--skip-if-done-today", action="store_true",
+                   help="exit quietly if a run already succeeded today (used by the backup schedule slots)")
     r.set_defaults(fn=cmd_run)
 
     t = sub.add_parser("track", help="update your application tracker")

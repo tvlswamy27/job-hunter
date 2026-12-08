@@ -181,5 +181,14 @@ class Store:
              counts.get("new_jobs", 0), counts.get("new_matches", 0), json.dumps(stats), run_id))
         self.db.commit()
 
+    def succeeded_today(self, tz) -> bool:
+        """True when a run already finished today (in the given time zone) with a result."""
+        today = datetime.now(tz).date()
+        for (started, ) in self.db.execute(
+                "SELECT started_at FROM runs WHERE status IN ('ok', 'partial') ORDER BY run_id DESC LIMIT 5"):
+            if datetime.fromisoformat(started).astimezone(tz).date() == today:
+                return True
+        return False
+
     def last_runs(self, n: int = 10) -> list[dict]:
         return [dict(r) for r in self.db.execute("SELECT * FROM runs ORDER BY run_id DESC LIMIT ?", (n,))]
