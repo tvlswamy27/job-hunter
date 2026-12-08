@@ -56,7 +56,8 @@ title_keywords: [analytics, "business intelligence", "power bi", bi, "data scien
 
 # Titles containing any of these are skipped (too senior or wrong function).
 exclude_title_words: [senior, "sr.", "sr ", lead, principal, staff, manager, head, director,
-                      architect, "vice president", vp, iii, iv, intern, internship,
+                      architect, "vice president", vp, avp, "assistant vice president", "associate vice president",
+                      iii, iv, intern, internship,
                       "sales executive", "business development", "account executive",
                       recruiter, "talent acquisition"]
 
